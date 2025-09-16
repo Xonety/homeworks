@@ -3,8 +3,10 @@
 #include <time.h>
 #include <string.h>
 #include <ctype.h>
+#include <locale.h>
 
 int main(void) {
+    setlocale(LC_ALL, "Rus");
     srand(time(NULL));
     int counter = 0;
     char input[20];
@@ -21,7 +23,7 @@ int main(void) {
 
         sprintf(hex, "%X", dec);
 
-        for(int i = 0; i < strlen(input); i++)
+        for(size_t i = 0; i < strlen(input); i++)
             {
                 input[i] = toupper(input[i]);
             }
@@ -34,7 +36,7 @@ int main(void) {
         }
     }
 
-    printf("Ваш результат: %d/10\n", counter);
+    printf("Ваш результат: %d/10\n", counter, "\n");
     if(counter == 10) {
         printf("Оценка: 5\n");
     } else if(counter >= 8) {
